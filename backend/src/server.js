@@ -18,7 +18,7 @@ const __dirname=path.resolve()
 // middlewar
 app.use(express.json())
 app.use(cors({origin:ENV.CLIENT_URL,credentials:true})); // credential true mining allow cokkis
-app.use("/api/inngest",serve({client:inngest,funtions}));
+app.use("/api/inngest",serve({client:inngest,functions}));
 
 app.get("/health", (req,res)=>{
   res.status(200).json({msg:"api is up"});
