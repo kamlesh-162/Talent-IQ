@@ -9,7 +9,9 @@ dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 import {ENV} from "./lib/env.js";
 import {inngest,functions} from "./lib/inngest.js";
+import sessionRoutes from './routes/sessionRoute.js';
 import chatRoutes from "./routes/chatRoutes.js";
+import { clerkWebhook } from "./routes/clerkWebhook.js";
 
 
 const app=express()
@@ -17,10 +19,14 @@ const app=express()
 const __dirname=path.resolve()
 
 // middlewar
+// Clerk verifies the signature against the original request bytes.
+app.post("/api/webhooks/clerk", express.raw({ type: "application/json" }),
+  clerkWebhook(inngest, ENV.CLERK_WEBHOOK_SIGNING_SECRET));
 app.use(express.json())
 app.use(cors({origin:ENV.CLIENT_URL,credentials:true})); // credential true mining allow cokkis
 app.use("/api/inngest",serve({client:inngest,functions}));
-app.use("/api/chat",chatRoutes);
+app.use('/api/sessions', sessionRoutes);
+app.use('/api/chat',chatRoutes);
 
 app.get("/health", (req,res)=>{
  

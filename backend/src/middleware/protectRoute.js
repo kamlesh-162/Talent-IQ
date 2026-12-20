@@ -1,8 +1,8 @@
-import { requireAuth } from "@clerk/express";
+import { clerkMiddleware } from "@clerk/express";
 import User from "../models/User.js";
 
 export const protectRoute = [
-  requireAuth(),
+  clerkMiddleware(),
   async (req, res, next) => {
     try {
       const clerkId = req.auth().userId;
